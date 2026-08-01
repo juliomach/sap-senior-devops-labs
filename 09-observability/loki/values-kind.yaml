@@ -1,0 +1,13 @@
+# Lightweight-ish Loki stack for local labs
+loki:
+  persistence:
+    enabled: false
+  config:
+    limits_config:
+      retention_period: 24h
+
+promtail:
+  enabled: true
+
+grafana:
+  enabled: false  # use Grafana from kube-prometheus-stack

@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: build-monitor-worker
+  namespace: build-landscape
+  labels:
+    app: build-monitor-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: build-monitor-worker
+  template:
+    metadata:
+      labels:
+        app: build-monitor-worker
+    spec:
+      containers:
+        - name: worker
+          image: build-monitor-worker:lab04
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: build-monitor-worker
+  namespace: build-landscape
+spec:
+  selector:
+    app: build-monitor-worker
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081

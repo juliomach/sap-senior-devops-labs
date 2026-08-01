@@ -1,0 +1,31 @@
+# Optional next step (Lab 07 advanced): deploy via HelmRelease instead of raw manifests.
+# Requires HelmRepository pointing at an OCI/HTTP chart or a Git path chart strategy.
+#
+# apiVersion: source.toolkit.fluxcd.io/v1
+# kind: HelmRepository
+# ...
+# apiVersion: helm.toolkit.fluxcd.io/v2
+# kind: HelmRelease
+# metadata:
+#   name: build-monitor
+#   namespace: build-landscape
+# spec:
+#   interval: 5m
+#   chart:
+#     spec:
+#       chart: ./05-helm/charts/build-monitor
+#       sourceRef:
+#         kind: GitRepository
+#         name: flux-system
+#         namespace: flux-system
+#   values:
+#     app:
+#       replicas: 2
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: build-monitor-flux-notes
+  namespace: build-landscape
+data:
+  readme: |
+    Replace raw manifests with HelmRelease when comfortable with Flux HelmController.

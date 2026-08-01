@@ -1,0 +1,6 @@
+apiVersion: v2
+name: build-monitor
+description: Helm chart for the build landscape monitor (Lab 05)
+type: application
+version: 0.1.0
+appVersion: "lab05"

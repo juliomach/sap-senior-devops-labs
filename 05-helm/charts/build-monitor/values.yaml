@@ -1,0 +1,37 @@
+namespace: build-landscape
+
+app:
+  name: build-monitor-app
+  image: build-monitor-app:lab04
+  imagePullPolicy: Never
+  replicas: 2
+  port: 8080
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+worker:
+  name: build-monitor-worker
+  image: build-monitor-worker:lab04
+  imagePullPolicy: Never
+  replicas: 1
+  port: 8081
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+service:
+  type: NodePort
+  nodePort: 30080
+
+pdb:
+  enabled: true
+  minAvailable: 1

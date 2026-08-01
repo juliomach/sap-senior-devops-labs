@@ -1,0 +1,5 @@
+# Local kind / fast iteration
+app:
+  replicas: 1
+worker:
+  replicas: 1
