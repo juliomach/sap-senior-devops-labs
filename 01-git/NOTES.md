@@ -28,7 +28,7 @@
 
 ## Conflict I resolved
 
-- What conflicted:
+- What conflicted: practice line from branch B
 - How I resolved it:
 - What I would do differently in a team:
 
