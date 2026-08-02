@@ -28,9 +28,9 @@
 
 ## Conflict I resolved
 
-- What conflicted: practice line from branch B
-- How I resolved it:
-- What I would do differently in a team:
+- What conflicted: same section edited in conflict-a and conflict-b
+- How I resolved it: kept a combined explanation adn removed conflict markers
+- What I would do differently in a team: communicate early / smaller PRs / avoid editing the same lines
 
 ## Interview answer draft (English, ~60s)
 
