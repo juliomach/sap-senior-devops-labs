@@ -12,6 +12,9 @@ import sys
 from typing import Any
 
 import requests
+import truststore
+
+truststore.inject_into_ssl()
 
 LOG = logging.getLogger("landscape_report")
 API = "https://api.github.com"
