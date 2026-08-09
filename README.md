@@ -1,6 +1,6 @@
-# SAP Senior DevOps Labs
+# Senior DevOps Labs
 
-Monorepo de preparação para a posição **Senior DevOps Engineer** na SAP (equipa do Jordan Dickson).
+Monorepo de preparação para a posição **Senior DevOps Engineer**.
 
 Foco: **Bash**, **Python**, **Git**, **GitHub Actions**, **Docker**, **Kubernetes**, **Helm**, **Flux**, **Prometheus / Grafana / Loki**, com overview de Splunk e Dynatrace.
 
